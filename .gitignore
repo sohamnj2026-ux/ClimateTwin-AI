@@ -1,0 +1,42 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+venv-linux/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+
+# Backups
+BACKUP-*/
+backup_*/
+*-BACKUP*/
+saved_models_backup_*/
+
+# Logs
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary source backups
+*.before-*
+*.backup
+*.bak
