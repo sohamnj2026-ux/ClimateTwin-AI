@@ -25,7 +25,12 @@ from services.soil_engine import analyze_soil, validate_soil_inputs
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+frontend_origins = [
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").split(",")
+    if origin.strip()
+]
+CORS(app, resources={r"/api/*": {"origins": frontend_origins}})
 
 app.config["JSON_SORT_KEYS"] = False
 
@@ -1996,4 +2001,4 @@ def internal_error(error):
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG", "false").lower() == "true")

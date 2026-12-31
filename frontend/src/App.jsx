@@ -4,7 +4,7 @@ import FarmProfilePage from "./components/FarmProfilePage";
 import HistoricalRiskPage from "./components/HistoricalRiskPage";
 import TrendChart from "./components/TrendChart";
 
-const API = "http://localhost:5000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 const INDIAN_STATES = [
   "Maharashtra",
