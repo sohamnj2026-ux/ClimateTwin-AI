@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+﻿from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 import math
@@ -10,7 +10,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from database import init_db, get_session, ACTIVE_DB_TYPE
+import database
+from database import init_db, get_session
 import models
 from services.weather_service import get_weather, resolve_coordinates
 from services.climate_engine import (
@@ -615,7 +616,7 @@ def home():
         "tagline": "Don't predict the weather. Predict the agricultural decision.",
         "status": "online",
         "version": "3.3.0",
-        "database": ACTIVE_DB_TYPE,
+        "database": database.ACTIVE_DB_TYPE,
         "ml_model": "Random Forest (22 crops)" if crop_model is not None else "Unavailable",
         "gemini": "configured" if gemini_client is not None else "not configured"
     })
@@ -626,7 +627,7 @@ def health():
     return jsonify({
         "status": "healthy",
         "service": "ClimateTwin AI API",
-        "database": ACTIVE_DB_TYPE,
+        "database": database.ACTIVE_DB_TYPE,
         "timestamp": datetime.now().isoformat(),
         "ml_model": "loaded" if crop_model is not None else "error",
         "model_error": model_error,
